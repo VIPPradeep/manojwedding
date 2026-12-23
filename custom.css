@@ -412,3 +412,231 @@ body {
 #rec2684632903 .tn-elem[data-elem-id="1785747277552"] {
   top: 42px !important;
 }
+
+/* ==========================================================================
+   Full-Viewport Envelope Intro Cover (prevents bottom overlap/peeking)
+   ========================================================================== */
+html.wei-intro-active,
+html.wei-intro-active body {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  background-color: #F9F0E0 !important;
+  height: 100% !important;
+}
+
+html.wei-intro-active #allrecords > .r:not(#rec2684631903) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+#weiOverlay,
+#weiVideoWrap {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100% !important;
+  overflow: hidden !important;
+  background: #F9F0E0 !important;
+  touch-action: none;
+}
+
+#weiImg,
+#weiVideo {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 440px !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+@media (max-width: 520px) {
+  #weiImg,
+  #weiVideo {
+    max-width: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+}
+
+/* ==========================================================================
+   Wedding Timeline Elegant Scroll Animations (#rec2684632703)
+   ========================================================================== */
+#rec2684632703 .my-tl-list {
+  position: relative;
+}
+
+/* Faint guide track behind the self-drawing golden progress line */
+#rec2684632703.my-tl-anim-ready .my-tl-list::before {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(201, 166, 98, 0.22) 6%,
+    rgba(201, 166, 98, 0.22) 94%,
+    transparent 100%
+  ) !important;
+}
+
+.my-tl-progress {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  transform-origin: top center;
+  transform: translateX(-50%) scaleY(0);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    #c9a662 6%,
+    #d8b976 50%,
+    #c9a662 94%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgba(201, 166, 98, 0.35);
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Pre-reveal states (applied progressively via JS) */
+#rec2684632703.my-tl-anim-ready .my-tl-head h2 {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#rec2684632703.my-tl-anim-ready .my-tl-head .my-tl-divider {
+  opacity: 0;
+  transform: scaleX(0.35);
+  transform-origin: center;
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+#rec2684632703.my-tl-anim-ready .my-tl-head.is-visible h2,
+#rec2684632703.my-tl-anim-ready .my-tl-head.is-visible .my-tl-divider {
+  opacity: 1;
+  transform: translateY(0) scaleX(1);
+}
+
+/* Diamond center node */
+#rec2684632703.my-tl-anim-ready .my-tl-diamond {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.2);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.34, 1.45, 0.64, 1),
+    box-shadow 0.8s ease;
+}
+
+#rec2684632703.my-tl-anim-ready .my-tl-row.is-visible .my-tl-diamond {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+  animation: myTlDiamondPulse 1.4s ease-out 0.15s 1;
+}
+
+@keyframes myTlDiamondPulse {
+  0% {
+    box-shadow: 0 0 0 4px #fdf4eb, 0 0 0 4px rgba(201, 166, 98, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 4px #fdf4eb, 0 0 0 14px rgba(201, 166, 98, 0);
+  }
+}
+
+/* Alternating left & right cell choreography */
+#rec2684632703.my-tl-anim-ready .my-tl-row > .my-tl-cell:first-child {
+  opacity: 0;
+  transform: translateX(-24px) translateY(8px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+  will-change: opacity, transform;
+}
+
+#rec2684632703.my-tl-anim-ready .my-tl-row > .my-tl-cell:last-child {
+  opacity: 0;
+  transform: translateX(24px) translateY(8px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  will-change: opacity, transform;
+}
+
+#rec2684632703.my-tl-anim-ready .my-tl-row.is-visible > .my-tl-cell:first-child,
+#rec2684632703.my-tl-anim-ready .my-tl-row.is-visible > .my-tl-cell:last-child {
+  opacity: 1;
+  transform: translateX(0) translateY(0);
+}
+
+/* Gentle scale settle on circular emblems & illustrations */
+#rec2684632703.my-tl-anim-ready .my-tl-circle,
+#rec2684632703.my-tl-anim-ready .my-tl-img {
+  transform: scale(0.88);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+
+#rec2684632703.my-tl-anim-ready .my-tl-row.is-visible .my-tl-circle {
+  transform: scale(1);
+  animation: myTlEmblemGlow 4.6s ease-in-out 1.1s infinite;
+}
+
+#rec2684632703.my-tl-anim-ready .my-tl-row.is-visible .my-tl-img {
+  transform: scale(1);
+  animation: myTlFloat 5.2s ease-in-out 1.1s infinite;
+}
+
+@keyframes myTlEmblemGlow {
+  0%, 100% {
+    box-shadow:
+      inset 0 0 0 4px rgba(255, 255, 255, 0.72),
+      0 6px 18px rgba(135, 83, 23, 0.1);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 4px rgba(255, 255, 255, 0.88),
+      0 8px 24px rgba(196, 152, 68, 0.24);
+  }
+}
+
+@keyframes myTlFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .my-tl-progress {
+    transform: translateX(-50%) scaleY(1) !important;
+    transition: none !important;
+  }
+  #rec2684632703.my-tl-anim-ready .my-tl-head h2,
+  #rec2684632703.my-tl-anim-ready .my-tl-head .my-tl-divider,
+  #rec2684632703.my-tl-anim-ready .my-tl-diamond,
+  #rec2684632703.my-tl-anim-ready .my-tl-row > .my-tl-cell,
+  #rec2684632703.my-tl-anim-ready .my-tl-circle,
+  #rec2684632703.my-tl-anim-ready .my-tl-img {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  #rec2684632703.my-tl-anim-ready .my-tl-diamond {
+    transform: rotate(45deg) !important;
+  }
+}
